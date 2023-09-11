@@ -47,3 +47,8 @@ NestJS could enable caching in the controller level, so that each GET query woul
 ## Technically
 
 Remote REST sources use the `rest-client.service`, which can be configured to cache the results wit the `cache` option. All `GET` responses are then cached, until a `PUT` `POST` or `DELETE` to the same resource is done.
+
+## Diagram that portraits how everything above works together for a HTTP request
+
+![laji-api-request-diagram](https://github.com/luomus/laji-api/assets/3835561/ee9c7c08-6ca3-45c0-8027-a5279eddf01a)
+
