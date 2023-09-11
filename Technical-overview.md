@@ -46,6 +46,8 @@ Nest's implementation for serialization doesn't work very well when used with th
 
 NestJS could enable caching in the controller level, so that each GET query would be cached. We want to do caching at the other edge of the app: automatically caching responses from the remote sources. This enables the service layer to work internally fast, since the data is available in memory.
 
+Caching is explicitly stated for each case. This allows for more fine-grained control of caching - in some cases just letting the rest client do the caching is sufficient, but on some cases caching is better to do on the service layer.
+
 ## Technically
 
 Remote REST sources use the `rest-client.service`, which can be configured to cache the results wit the `cache` option. All `GET` responses are then cached, until a `PUT` `POST` or `DELETE` to the same resource is done.
