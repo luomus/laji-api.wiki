@@ -1,5 +1,7 @@
 The repo follows Nest's documented way of usage quite closely, with some expections. Nest's way of doing things is opinionated, and thus laji-api has it's own opinion about certain things. This document covers design choices that differ from Nest, and logic built on top of Nest.
 
+The following assumes that you are familiar with [Nest](https://docs.nestjs.com/).
+
 # Logic handled by Controllers vs services
 
 Usually it is said that controllers should have zero business logic to them, and they should pass all the parameters to the service layer which should handle everything. `laji-api` disagrees with this to some extent: `laji-api` handles in the controller level (with Nest pipes/interceptors) query params that are related to formatting the response that the services emit, but that the service layer doesn't have to know about. This unifies the logic of the query params handling, making the API more predictable to use and simplifies the service layer since it doesn't need to care about the query params, working only with simple arguments to perform business.
