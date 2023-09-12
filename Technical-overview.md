@@ -54,5 +54,6 @@ Remote REST sources use the `rest-client.service`, which can be configured to ca
 
 ## Diagram that portraits how everything above works together for a HTTP request
 
-![laji-api-request-diagram](https://github.com/luomus/laji-api/assets/3835561/ee9c7c08-6ca3-45c0-8027-a5279eddf01a)
+![laji-api-request-diagram](https://github.com/luomus/laji-api/assets/3835561/74bf7b65-e13f-4846-b552-daa24d17675f)
+
 
