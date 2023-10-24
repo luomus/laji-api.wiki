@@ -5,4 +5,4 @@ From NestJS:
 * [techniques/serialization](https://docs.nestjs.com/techniques/serialization)
 * [All of the swagger (OpenAPI) documentation](https://docs.nestjs.com/openapi/introduction)
 
-Design choices that build on top of NestJS way of doing thing is covered in the [Design choices wiki page](https://github.com/luomus/laji-api/wiki/Design-choices)
+Design choices that build on top of NestJS way of doing thing is covered in the [Design choices](https://github.com/luomus/laji-api/wiki/Design-choices)
