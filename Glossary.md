@@ -5,8 +5,8 @@ Service method names should follow these semantic rules:
 
 Reasoning:
 * TypeScript doesn't have a way to tell that the method might throw an error. This method naming scheme helps code readibility so that it's easier to deduct whether the method user should handle error cases.
-* NestJS uses errors for sending HTTP errors. These are actually part of designed runtime logic, and must be take into account when thinking about runtime scenarios.
-* This method naming scheme helps code readibility so that it's easier to deduct whether the method user should handle error cases. This way API errors are handled more gracefully, and they should be easier to debug rather than debugging generic internal server errors `500`.
+* NestJS uses errors for sending HTTP errors. These are actually part of designed runtime logic, and must be take into account when thinking about runtime scenarios. For example, throwing `404 Not Found` for a request with an id that doesn't match any item is a part of the designed runtime logic: it's not an invalid request, it just wasn't found. So, we must handle it appropriately.
+* This method naming scheme helps code readability so that it's easier to deduct whether the method user should handle error cases. This way API errors are handled more gracefully, and they should be easier to debug rather than debugging generic internal server errors `500`.
 
 This glossary is important only on service level; controllers aren't internally used so the method names don't matter so much there.
 
