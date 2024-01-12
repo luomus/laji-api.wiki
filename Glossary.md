@@ -12,4 +12,4 @@ Reasoning:
 
 This glossary is important only on service level; controllers aren't internally used so the method names don't matter so much there.
 
-It's good to use JSDoc `@throws` keyword for methods that throw errors.
+It's good to use JSDoc `@throws` keyword for methods that throw errors. If the method isn't used by any other method, this isn't that important.
