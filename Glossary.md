@@ -1,7 +1,7 @@
 Service method names should follow these semantic rules:
 
-* method name starting with `get` can result in an `HttpException` if the query is invalid
-* method name starting with `find` mustn't result in an `HttpException` for any point in the argument space. If nothing is found, it should return `undefined`.
+* method name starting with `get` can result in an `HttpException`
+* method name starting with `find` mustn't result in an `HttpException` for any parameters. If nothing is found, it should return `undefined`.
 
 Note that this applies only for `HTTPException`s that are deliberately thrown.
 
