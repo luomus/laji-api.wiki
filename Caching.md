@@ -130,4 +130,6 @@ All of these bust the cache as they should: all queries are subspaces of a colle
 
 Take a look at [`store-cache.spec.ts`](https://github.com/luomus/laji-api/blob/master/src/store/store-cache.spec.ts) for more elaborate examples.
 
-The keys and primary keys can be configured for the whole module, or per each `getPage()` (or it's derivative methods `findOne()` and `findAll()`) usage. This allows more fine-grained caching per method.
+Additional highlights:
+* The keys and primary keys can be configured for the whole module, or per each `getPage()` (or it's derivative methods `findOne()` and `findAll()`) usage. This allows more fine-grained caching per method.
+* A primary key value can also be `exists` or `not(exists)`, since we can deduct from both what the query space is for those clauses("must exists" or "must not exist"). It can't be any more complicated clause containing `exists` though.
