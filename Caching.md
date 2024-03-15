@@ -53,16 +53,18 @@ To be able to say which sets are subsets of other sets, we need to first be able
 
 ###### Example
 
-Let there be config with `keys` `["collectionID", "public", "owner"]`.
+Let there be config with `keys` `["collectionID", "public", "owner"]`, and the following queries with their corresponding cache keys:
 
-For query `{ collectionID: "HR.61" }` the cache key would be: `key_collectionID:;HR.61;key_owner:;*;key_public:;*;`
-For query `{ collectionID: ["HR.61", HR.21"] }` the cache key would be: `key_collectionID:;HR.21;HR.61;key_owner:;*;key_public:;*;`
+| Query                                                      | Corresponding Cache key
+|------------------------------------------------------------|------------------------------------------------------------
+| `{ collectionID: "HR.61" }`                                | `key_collectionID:;HR.61;key_owner:;*;key_public:;*;`
+| `{ collectionID: ["HR.61", HR.21"] }`                      | `key_collectionID:;HR.21;HR.61;key_owner:;*;key_public:;*;`
 
 Since the queries can be array literals (which are union of the literals), we use `;` as a separator in the cache key string. Note that the asterisk here is just notation for "any value". It doesn't have anything to do with pattern matching yet - the keys itself don't have the property pattern matching. Array values are sorted in the cache key so pattern matching works regardless of the order.
 
 When we do a writing operation, the resource of the operations would be able to bust the cache like so:
 
-For resource `{ collectionID: "HR.61", public: true }` the cache busting key would be : `key_collectionID:*;HR.61;*key_owner:*key_public:*;true;*`
+For resource `{ collectionID: "HR.61", public: true }` the cache busting key would be: `key_collectionID:*;HR.61;*key_owner:*key_public:*;true;*`
 
 Here `*` acts with pattern matching: this key would bust both of the aforementioned query keys:
 
@@ -80,9 +82,11 @@ The cache busting by pattern matching is handled by the `RedisCacheService`'s `p
 
 Let's look at a situation where the following queries have been made:
 
-`{ collectionID: "HR.61" }` `key_collectionID:;HR.61;key_owner:;*;key_public:;*;`
-`{ collectionID: ["HR.61", HR.21"] }`: `key_collectionID:;HR.21;HR.61;key_owner:;*;key_public:;*;`
-`{ public: true }`: `key_collectionID:;*;key_owner:;*;key_public:;true;`
+| Query                                                      | Corresponding Cache key
+|------------------------------------------------------------|------------------------------------------------------------
+| `{ collectionID: "HR.61" }`                                | `key_collectionID:;HR.61;key_owner:;*;key_public:;*;`
+| `{ collectionID: ["HR.61", HR.21"] }`:                     | `key_collectionID:;HR.21;HR.61;key_owner:;*;key_public:;*;`
+| `{ public: true }`:                                        | `key_collectionID:;*;key_owner:;*;key_public:;true;`
 
 Then, let's perform a writing operation with this resource: 
 
@@ -102,7 +106,7 @@ This is why we need `primaryKeys`. Let's look at the definition again:
 
 > * `primaryKeys` must be an array of keys that are always defined for a query. The search values for the primary keys in the query can't be of array type.
 
-If we treat `collectionID` as a primary key, we can be sure that a query with `key: public` queries also `collectionID`, so it's in the subset of all queries made against `collectionID`. For all non-primary keys, we just bust all values Hence, no matter how complicated the query is, we can just bust it always by the primary key.
+If we treat `collectionID` as a primary key, we can be sure that a query with `key: public` queries also `collectionID`, so it's in the subset of all queries made against `collectionID`. For all non-primary keys, we just bust all values. Hence, no matter how complicated the query is, we can just bust it always by the primary key.
 
 For example, lets look at these queries and their corresponding cache keys:
 
