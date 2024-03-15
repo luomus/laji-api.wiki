@@ -88,7 +88,7 @@ Let's look at a situation where the following queries have been made:
 | `{ collectionID: ["HR.61", HR.21"] }`:                     | `key_collectionID:;HR.21;HR.61;key_owner:;*;key_public:;*;`
 | `{ public: true }`:                                        | `key_collectionID:;*;key_owner:;*;key_public:;true;`
 
-Then, let's perform a writing operation with this resource: 
+Then, let's perform the following writing operations: 
 
 ```
 { collectionID: "HR.61", public: true }
