@@ -11,5 +11,3 @@ Reasoning:
 * This method naming scheme helps code readability so that it's easier to deduct whether the method user should handle error cases. This way API errors are handled more gracefully, and they should be easier to debug rather than debugging generic internal server errors `500`.
 
 This glossary is important only on service level; controllers aren't internally used so the method names don't matter so much there.
-
-It's good to use JSDoc `@throws` keyword for methods that throw errors. If the method isn't used by any other method, this isn't that important. It's still preferable for consistency. 
