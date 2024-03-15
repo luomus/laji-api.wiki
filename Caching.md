@@ -115,7 +115,7 @@ For example, lets look at these queries and their corresponding cache keys:
 |1. |  `{ collectionID: "HR.61", owner: "bilbo" }`:              | `key_collectionID:;HR.61;key_owner:;bilbo;key_public:;*;`
 |2. |  `{ collectionID: "HR.61", owner: "frodo" }`:              | `key_collectionID:;HR.61;key_owner:;frodo;key_public:;*;`
 |3. |  `{ collectionID: "HR.61", owner: "frodo", public: true }`:| `key_collectionID:;HR.61;key_owner:;frodo;key_public:;true;`
-|4. |  `{ collectionID: ["HR.61", HR.21"], owner: "frodo" }`:    | `key_collectionID:;HR.21;HR.61;key_owner:;*;key_public:;*;`
+|4. |  `{ collectionID: ["HR.61", HR.21"], owner: "frodo" }`:    | `key_collectionID:;HR.21;HR.61;key_owner:;frodo;key_public:;*;`
 |5. |  `{ collectionID: "HR.61", public: true }`:                | `key_collectionID:;*;key_owner:;*;key_public:;true;`
 
 Now let's make writing operation with this resource:
@@ -133,3 +133,4 @@ Take a look at [`store-cache.spec.ts`](https://github.com/luomus/laji-api/blob/m
 Additional highlights:
 * The keys and primary keys can be configured for the whole module, or per each `getPage()` (or it's derivative methods `findOne()` and `findAll()`) usage. This allows more fine-grained caching per method.
 * A primary key value can also be `exists` or `not(exists)`, since we can deduct from both what the query space is for those clauses("must exists" or "must not exist"). It can't be any more complicated clause containing `exists` though.
+
