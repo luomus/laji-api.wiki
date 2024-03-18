@@ -19,7 +19,7 @@ We use Redis for in-memory caching. This way the cache survives reboots, can be 
 Glossary for this chapter:
 
 * _writing operation_ is used for any operations that mutate a resource: "PUT/POST/DELETE", or "update", "create" and "delete".
-* _query_ or a _clause_ is used in the context of the store query model, used in `getPage(query)`.
+* _query_ or a _clause_ is used in the context of the store query model, used in `getPage(query)` of [`store.service.ts`](https://github.com/luomus/laji-api/blob/master/src/store/store.service.ts).
 
 #### Rest client service
 
