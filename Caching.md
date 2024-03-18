@@ -23,7 +23,7 @@ Glossary for this chapter:
 
 #### Rest client service
 
-Remote REST sources use the `rest-client.service`, which can be configured to cache the results wit the `cache` option.  All `GET` responses are then cached, until a writing operation to the same resource is done.
+Remote REST sources use the `rest-client.service`, which can be configured to cache the results with the `cache` option.  All `GET` responses are then cached, until a writing operation to the same resource is done.
 
 #### Store service
 
