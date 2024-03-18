@@ -55,16 +55,18 @@ To be able to say which sets are subsets of other sets, we need to first be able
 
 Let there be config with `keys` `["collectionID", "public", "owner"]`, and the following queries with their corresponding cache keys:
 
-| Query                                                      | Corresponding Cache key
+| Query                                                      | Corresponding cache key
 |------------------------------------------------------------|------------------------------------------------------------
 | `{ collectionID: "HR.61" }`                                | `key_collectionID:;HR.61;key_owner:;*;key_public:;*;`
 | `{ collectionID: ["HR.61", HR.21"] }`                      | `key_collectionID:;HR.21;HR.61;key_owner:;*;key_public:;*;`
 
-Since the queries can be array literals (which are union of the literals), we use `;` as a separator in the cache key string. Note that the asterisk here is just notation for "any value". It doesn't have anything to do with pattern matching yet - the keys itself don't have the property pattern matching. Array values are sorted in the cache key so pattern matching works regardless of the order.
+Since the queries can be array literals (which are union of the literals), we use `;` as a separator in the cache key string. Note that the asterisk here is just notation for "any value". It doesn't have anything to do with pattern matching yet - the keys itself don't have the property of pattern matching. Array values are sorted in the cache key so pattern matching works regardless of the order.
 
 When we do a writing operation, the resource of the operations would be able to bust the cache like so:
 
-For resource `{ collectionID: "HR.61", public: true }` the cache busting key would be: `key_collectionID:*;HR.61;*key_owner:*key_public:*;true;*`
+| Resource                                                   | Corresponding cache key to bust with
+|------------------------------------------------------------|------------------------------------------------------------
+| `{ collectionID: "HR.61", public: true }`                  | `key_collectionID:*;HR.61;*key_owner:*key_public:*;true;*`
 
 Here `*` acts with pattern matching: this key would bust both of the aforementioned query keys:
 
@@ -133,4 +135,5 @@ Take a look at [`store-cache.spec.ts`](https://github.com/luomus/laji-api/blob/m
 Additional highlights:
 * The keys and primary keys can be configured for the whole module, or per each `getPage()` (or it's derivative methods `findOne()` and `findAll()`) usage. This allows more fine-grained caching per method.
 * A primary key value can also be `exists` or `not(exists)`, since we can deduct from both what the query space is for those clauses("must exists" or "must not exist"). It can't be any more complicated clause containing `exists` though.
+
 
