@@ -8,7 +8,7 @@ Caching is implemented with these features in mind:
 * Warming up data on boot that is heavily relied on
 * Memoizing derivative data into the app memory instead of redis
 
-We don't use any of NestJS's caching. NestJS allows caching per GET request, but that is bad strategy at least for our use case since it doesn't allow partial caching or cache busting. Also, we don't even use the `cache-manager` NestJS provides, because we need more fine-grained control of the cache (to be more specific, the store client needs to be able to delete by a pattern. More on this later.). Instead of caching GET requests, caching is done on service level, usually leveraging the generic solutions provided by "lower level services" (`store.service` and `rest-client.service` at the time of writing this doc). This makes service level communication fast, because each service optimizes the caching of the data it handles.
+We don't use any of NestJS's caching. NestJS allows caching per GET request, but that's bad strategy at least for our use case since it doesn't allow partial caching or cache busting. Also, we don't even use the `cache-manager` NestJS provides, because we need more fine-grained control of the cache (to be more specific, the store client needs to be able to delete by a pattern. More on this later.). Instead of caching GET requests, caching is done on service level, usually leveraging the generic solutions provided by "lower level services" (`store.service` and `rest-client.service` at the time of writing this doc). This makes service level communication fast, because each service optimizes the caching of the data it handles.
 
 ## Technically
 
