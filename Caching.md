@@ -97,7 +97,7 @@ Then, let's perform the following writing operations:
 Which would bust the cache with this pattern:
 
 ```
-key_collectionID:*;HR.61;*key_owner:*key_public:*;public;*
+key_collectionID:*;HR.61;*key_owner:*key_public:*;true;*
 ```
 
 As you can see, this doesn't work. It busts all queries with `collectionID: HR.61` **and** `public: true`, but it should bust all queries that have `collectionID: HR.61` **or** `public: true`. For example a response for a query with `public: true` can contain values with `collectionID: 61` and vice versa. So, we'd have to bust all combinations of the resource properties (bust all cache keys with `collectionID: 61` and all with `public: true`). We have stepped into a permutation explosion: each new cache key causes the busting operation to grow exponentially.
