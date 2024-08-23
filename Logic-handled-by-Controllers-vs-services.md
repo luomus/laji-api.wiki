@@ -3,7 +3,7 @@ Usually it is said that controllers should have zero business logic to them, and
 ## Technically
 
 `query-params.interceptor` handles:
-* translating response to given `lang`
+* translating response to given `lang` and `langFallback`
 * paging the response according to `pageSize` and `page`
 * (TODO in the future, pulling the user from the `personToken` could be done at this level too)
 * serializing the response, so that only the paged part can be serialized, making serialization performant
