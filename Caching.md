@@ -29,7 +29,7 @@ Remote REST sources use the `rest-client.service`, which can be configured to ca
 
 Store service caching works similar as `rest-client.service`s caching for a simple method `get(id)`: it's cached until a writing operation touches the same id.
 
-Things get more complicate for `getPage()`, and methods that rely on that (`getAll()`, `findOne()`), since we have only subset (a "page") of the whole dataset and the query clauses can be quite expressive. To be able to automatically bust the cache, you need to configure the following for the store service:
+Things get more complicate for `getPage()` and methods relying on that (`getAll()`, `findOne()`), since we have only subset (a "page") of the whole dataset and the query clauses can be quite expressive. To be able to automatically bust the cache, you need to configure the following for the store service:
 
 * `keys` must be an array of all possible keys in all the possible queries.
 * `primaryKeys` must be an array of keys that are always defined for a query. The search values for the primary keys in the query can't be of array type.
@@ -38,7 +38,9 @@ Also, you can do queries only with the following clauses:
 
 * literals (e.g. `1`, `"foo"`, `true`)
 * literal arrays (.e.g. `["foo", "bar"]`, which means "foo or bar")
+* `exists`
 * `not(exists)`
+* `range(from: string, to: string)`
 * `and()` and `not()` composed of the above clauses
 
 Which should cover most use cases. For more complicated queries like `and(not(or({ a: 1 }, { b: 2 })), or(and(not({ c: 3 }), { a: 1 })))` you have to write the cache logic to the service itself that is using store.
