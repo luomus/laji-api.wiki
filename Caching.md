@@ -126,7 +126,7 @@ Now let's make writing operation with this resource:
 
 | Resource                                                    | Cache pattern to bust                                        | Idxs to bust
 |-------------------------------------------------------------|--------------------------------------------------------------|----
-| `{ collectionID: "HR.61", owner: "bilbo" }`:                | `key_collectionID:;HR.61;key_owner:;bilbo;key_public:;*;`    | 1, 2, 3, 4  
+| `{ collectionID: "HR.61", owner: "bilbo" }`:                | `key_collectionID:*;HR.61;*key_owner:;bilbo;key_public:;*;`    | 1, 2, 3, 4  
 | `{ collectionID: "HR.21", owner: "gollum", public: false }` | `key_collectionID:*;HR.21;*key_owner:*key_public:*;public;*` | 4  
 | `{ collectionID: "HR.1", owner: "gollum", public: false }`  | `key_collectionID:*;HR.1;*key_owner:*key_public:*;public;*`  | - 
 
