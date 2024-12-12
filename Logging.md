@@ -42,7 +42,7 @@ The incoming request has the tag `[IncomingRequest]`. Request START & END are lo
 
 The response status is not logged for the END of request, because the response can't be intercepted properly in NestJS.
 
-Technically, the logging is done with the `src/interceptors/logging.interceptor`.
+Technically, the logging is done with the `src/interceptors/logger.interceptor`.
 
 ## Outgoing requests
 
