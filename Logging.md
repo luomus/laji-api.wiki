@@ -4,14 +4,14 @@ The logging is implemented with the following features in mind to help with debu
 
 * Emailing FinBIF about fatal errors
 * Monitoring request start & end for all traffic
-* Monitoring exact uries of all traffic
+* Monitoring exact URIs of all traffic
 * Monitoring cached outgoing requests
 * Monitoring person & system for incoming requests
 * Monitoring time spent per incoming/outgoing request
 
 ## What is emailed?
 
-Fatal errors are logged. All other log levels are simply printed to STDOUT
+Fatal errors are logged. All other log levels are simply printed to STDOUT.
 
 ## Log messages
 
@@ -19,21 +19,27 @@ The log messages aren't equal for incoming and outgoing requests. Here's a compa
 
 Event          | tag                              | URI | method | time | person | system | body               | response status
 ---------------|----------------------------------|-----|--------|------|--------|--------|--------------------|----------------
-Incoming start | [IncomingRequest] START          | ✔   | ✔      | ✘    | ✔      | ✔      | ✘                  | ✘ 
-Incoming end   | [IncomingRequest] END            | ✔   | ✔      | ✔    | ✔      | ✔      | ✔ for errors       | ✘ 
-Outgoing start | [RestClientS.../<service>] START | ✔   | ✘      | ✘    | ✘      | ✘      | ✘                  | ✘ 
-Outgoing end   | [RestClientS.../<service>] END   | ✔   | ✔      | ✘    | ✘      | ✘      | ✔                  | ✔  
+Incoming start | [IncomingRequest] START          | ✔   | ✔      | ✘    | ✔      | ✔    | ✘                  | ✘ 
+Incoming end   | [IncomingRequest] END            | ✔   | ✔      | ✔    | ✔      | ✔    | ✔ for errors       | ✘ 
+Outgoing start | [RestClientS.../<service>] START | ✔   | ✘      | ✘    | ✘      | ✘    | ✘                  | ✘ 
+Outgoing end   | [RestClientS.../<service>] END   | ✔   | ✔      | ✘    | ✘      | ✘    | ✔                  | ✔  
 
 ## Example
 
 Let's look at an example of getting person information from the token (the token being sensored here naturally):
 
+
 ```
-[Nest] 1077440  - 10/16/2024, 1:56:22 PM VERBOSE [IncomingRequest] START GET /person/<PERSON TOKEN> [KE.601] [MA.79896]                                      // Start of incoming request
-[Nest] 1077440  - 10/16/2024, 1:56:22 PM VERBOSE [RestClientS.../laji-auth] START GET https://login.laji.fi/laji-auth/token/<PERSON TOKEN>                   // Start of outgoing request
-[Nest] 1077440  - 10/16/2024, 1:56:22 PM VERBOSE [RestClientS.../laji-auth] END GET https://login.laji.fi/laji-auth/token/<PERSON TOKEN> [STATUS 200] [53ms] // End of outgoing request
-[Nest] 1077440  - 10/16/2024, 1:56:22 PM   DEBUG [RestClientS.../laji-auth] GET (CACHED) https://login.laji.fi/laji-auth/token/<PERSON TOKEN>                // A request was served from the cache (no start/end)
-[Nest] 1077440  - 10/16/2024, 1:56:22 PM VERBOSE [IncomingRequest] END GET /person/<PERSON TOKEN> [56ms] [MA.79896] [KE.601]                                 // end of the incoming request
+// Start of an incoming request "A"
+[Nest] 1077440  - 10/16/2024, 1:56:22 PM VERBOSE [IncomingRequest] START GET /person/<PERSON TOKEN> [KE.601] [MA.79896]
+// Start of an outgoing request "B", triggered by the incoming request
+[Nest] 1077440  - 10/16/2024, 1:56:22 PM VERBOSE [RestClientS.../laji-auth] START GET https://login.laji.fi/laji-auth/token/<PERSON TOKEN>
+// End of the outgoing request "B"
+[Nest] 1077440  - 10/16/2024, 1:56:22 PM VERBOSE [RestClientS.../laji-auth] END GET https://login.laji.fi/laji-auth/token/<PERSON TOKEN> [STATUS 200] [53ms]
+// Another request "C" was served from the cache (no start/end). It was triggered by the incoming request.
+[Nest] 1077440  - 10/16/2024, 1:56:22 PM   DEBUG [RestClientS.../laji-auth] GET (CACHED) https://login.laji.fi/laji-auth/token/<PERSON TOKEN>
+// End of the incoming request "A"
+[Nest] 1077440  - 10/16/2024, 1:56:22 PM VERBOSE [IncomingRequest] END GET /person/<PERSON TOKEN> [56ms] [MA.79896] [KE.601]
 ```
 
 ## Incoming requests
