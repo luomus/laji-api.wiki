@@ -1,4 +1,4 @@
-We follow Nest's documented way of usage quite closely, with some expections. Nest's way of doing things is opinionated, and thus laji-api has it's own opinion about certain things. This wiki covers design choices that differ from Nest, and logic built on top of Nest.
+We follow Nest's principles quite closely, but with some expections. This wiki covers design choices that differ from Nest and logic built on top of Nest.
 
 To get started with development, here's a list of relevant docs to read/keep in hand.
 
