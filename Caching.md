@@ -1,5 +1,3 @@
-# Caching
-
 Caching is implemented with these features in mind:
 
 * Survive app reboots
@@ -10,22 +8,22 @@ Caching is implemented with these features in mind:
 
 We don't use any of NestJS's caching. NestJS allows caching per GET request, but that's bad strategy at least for our use case since it doesn't allow partial caching or cache busting. Also, we don't even use the `cache-manager` NestJS provides, because we need more fine-grained control of the cache (to be more specific, the store client needs to be able to delete by a pattern. More on this later.). Instead of caching GET requests, caching is done on service level, usually leveraging the generic solutions provided by "lower level services" (`store.service` and `rest-client.service` at the time of writing this doc). This makes service level communication fast, because each service optimizes the caching of the data it handles.
 
-## Technically
+ Technically
 
 We use Redis for in-memory caching. This way the cache survives reboots, can be flushed outside the app and can be shared by multiple instances of the app. Use the `RedisCacheService` for caching - it's in a global module.
 
-### Lower level service solutions
+ Lower level service solutions
 
 Glossary for this chapter:
 
 * _writing operation_ is used for any operations that mutate a resource: "PUT/POST/DELETE", or "update", "create" and "delete".
 * _query_ or a _clause_ is used in the context of the store query model, used in `getPage(query)` of [`store.service.ts`](https://github.com/luomus/laji-api/blob/master/src/store/store.service.ts).
 
-#### Rest client service
+# Rest client service
 
 Remote REST sources use the `rest-client.service`, which can be configured to cache the results with the `cache` option.  All `GET` responses are then cached, until a writing operation to the same resource is done.
 
-#### Store service
+# Store service
 
 Store service caching works similar as `rest-client.service`s caching for a simple method `get(id)`: it's cached until a writing operation touches the same id.
 
@@ -47,13 +45,13 @@ Which should cover most use cases. For more complicated queries like `and(not(or
 
 Take a look at [`store-service.spec.ts`](https://github.com/luomus/laji-api/blob/master/src/store/store-service.spec.ts) for examples.
 
-##### Technical explanation of the store cache
+## Technical explanation of the store cache
 
 We have Redis for cache. We can create arbitrary cache keys, and bust them using asterisk pattern. For example, a key `a:1;b:2` could be busted with `a:1;b:*`. So, we can create cache keys for queries, which denote _sets_ (in terms of mathematical set theory) in strings.
 
 To be able to say which sets are subsets of other sets, we need to first be able to define what is the "whole set space". For this, we need to know all the possible keys of a query. That's why we need the `keys` in the cache config.
 
-###### Example
+### Example
 
 Let there be config with `keys` `["collectionID", "public", "owner"]`, and the following queries with their corresponding cache keys:
 
@@ -82,7 +80,7 @@ matches         *******;HR.61;*         ***           ***;true;*
 
 The cache busting by pattern matching is handled by the `RedisCacheService`'s `patternDel()` method, which leverages Redis' ability to scan keys by a pattern and then removes the found keys. Also, for removing the keys, we use Redis' `unlink` operation instead of `delete`, as it should be more performant for large cache values.
 
-###### Why do we need `primaryKeys`?
+### Why do we need `primaryKeys`?
 
 Let's look at a situation where the following queries have been made:
 
@@ -137,5 +135,3 @@ Take a look at [`store-cache.spec.ts`](https://github.com/luomus/laji-api/blob/m
 Additional highlights:
 * The keys and primary keys can be configured for the whole module, or per each `getPage()` (or it's derivative methods `findOne()` and `findAll()`) usage. This allows more fine-grained caching per method.
 * A primary key value can also be `exists` or `not(exists)`, since we can deduct from both what the query space is for those clauses("must exists" or "must not exist"). It can't be any more complicated clause containing `exists` though.
-
-
